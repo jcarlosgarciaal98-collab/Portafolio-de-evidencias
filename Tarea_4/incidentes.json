@@ -1,0 +1,83 @@
+{
+  "proyecto": "Cloud Computing - Help Desk",
+  "entorno": "CloudLab (simulado)",
+  "fecha": "2026-12-07",
+  "incidentes": [
+    {
+      "id": "INC-001",
+      "jira_id": "KAN-26",
+      "titulo": "Servidor expuesto a Internet",
+      "modelo": "IaaS",
+      "servicio": "Amazon EC2",
+      "prioridad": "Alta",
+      "estado": "Resuelto",
+      "diagnostico": "Acceso SSH abierto a cualquier IPv4 (0.0.0.0/0)",
+      "configuracion": {
+        "nombre": "servidor-admin",
+        "sistema_operativo": "Ubuntu 24.04",
+        "vcpu": 1,
+        "ram_gb": 1,
+        "disco_gb": 20,
+        "protocolo": "SSH",
+        "puerto": 22,
+        "origen_permitido": "192.0.2.10/32",
+        "https": false
+      },
+      "validacion": true,
+      "evidencias": [
+        "INC-001-IaaS/01-Maquina-virtual.png",
+        "INC-001-IaaS/02-Solucion-validada.png",
+        "INC-001-IaaS/03-Ticket-Jira.png"
+      ]
+    },
+    {
+      "id": "INC-002",
+      "jira_id": null,
+      "titulo": "Aplicación sin desplegar",
+      "modelo": "PaaS",
+      "servicio": "AWS Elastic Beanstalk",
+      "prioridad": "Media",
+      "estado": "Resuelto",
+      "diagnostico": "Aplicación pendiente de despliegue",
+      "configuracion": {
+        "nombre": "web-app",
+        "runtime": "Node.js",
+        "version": "1.0.0",
+        "https": true,
+        "disponibilidad": true
+      },
+      "validacion": true,
+      "evidencias": [
+        "INC-002-PaaS/01-Aplicacion-desplegada.png",
+        "INC-002-PaaS/02-Solucion-validada.png",
+        "INC-002-PaaS/03-Ticket-Jira.png"
+      ]
+    },
+    {
+      "id": "INC-003",
+      "jira_id": null,
+      "titulo": "Cuenta sin protección",
+      "modelo": "SaaS",
+      "servicio": "Microsoft 365",
+      "prioridad": "Alta",
+      "estado": "Pendiente de confirmar",
+      "diagnostico": "Usuario sin licencia asignada; MFA activo",
+      "configuracion_objetivo": {
+        "licencia": "Business Basic",
+        "mfa": true
+      },
+      "troubleshooting": {
+        "validacion_inicial": false,
+        "causa_raiz": "Ausencia de licencia",
+        "accion_correctiva": "Asignar licencia y verificar MFA"
+      },
+      "validacion_final": null,
+      "evidencias": [
+        "INC-003-SaaS/01-Validacion-fallida.png",
+        "INC-003-SaaS/02-Usuario-configurado.png",
+        "INC-003-SaaS/03-Solucion-validada.png",
+        "INC-003-SaaS/04-Ticket-Jira.png"
+      ]
+    }
+  ]
+}
